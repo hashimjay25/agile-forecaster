@@ -11,6 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 WORKDIR /app
 COPY --from=builder /wheels /wheels
 RUN pip install --no-cache-dir --no-index --find-links=/wheels agile-forecaster \
+    && python -c "import agile.api.main, agile.models.lgbm, agile.pipeline" \
     && rm -rf /wheels
 COPY --chown=agile:agile config ./config
 COPY --chown=agile:agile dashboard ./dashboard
