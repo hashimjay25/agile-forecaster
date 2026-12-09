@@ -11,7 +11,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 WORKDIR /app
 COPY --from=builder /wheels /wheels
 RUN pip install --no-cache-dir --no-index --find-links=/wheels agile-forecaster \
-    && python -c "import agile.api.main, agile.models.lgbm, agile.pipeline" \
     && rm -rf /wheels
 COPY --chown=agile:agile config ./config
 COPY --chown=agile:agile dashboard ./dashboard
@@ -20,6 +19,7 @@ RUN mkdir -p /app/data/raw /app/data/processed /app/models /app/reports \
     && chown -R agile:agile /app
 ENV AGILE_CONFIG=/app/config/settings.yaml PYTHONUNBUFFERED=1
 USER agile
+RUN python -c "import agile.api.main, agile.models.lgbm, agile.pipeline"
 EXPOSE 8000 8501
 HEALTHCHECK --interval=30s --start-period=20s --timeout=5s \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
