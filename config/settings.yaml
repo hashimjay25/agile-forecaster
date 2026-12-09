@@ -1,0 +1,58 @@
+region: C
+timezone: Europe/London
+latitude: 51.5074
+longitude: -0.1278
+products:
+  - code: AGILE-24-10-01
+    start: "2025-11-01T00:00:00Z"
+    end: null
+paths:
+  raw: data/raw
+  processed: data/processed
+  models: models
+  reports: reports
+quantiles: [0.1, 0.5, 0.9]
+vat:
+  - start: "2000-01-01T00:00:00Z"
+    rate: 0.05
+  - start: "2026-09-30T23:00:00Z"
+    rate: 0.0
+  - start: "2027-03-31T23:00:00Z"
+    rate: 0.05
+charger:
+  efficiency: 0.9
+  max_kw: 7.0
+  kwh_needed: 30.0
+  arrival_hour: 18
+  departure_hour: 7
+model:
+  n_estimators: 140
+  num_leaves: 15
+  learning_rate: 0.05
+  min_child_samples: 60
+  seed: 42
+  threads: 2
+  retrain_days: 7
+  min_train_days: 90
+  history_days: 28
+  use_exogenous: false
+availability:
+  price_publication_hour: 16
+  issue_hour: 10
+  weather_delay_hours: 8
+  carbon_delay_hours: 2
+monitor:
+  window_days: 7
+  drift_multiplier: 1.3
+http:
+  timeout_seconds: 45
+  retries: 4
+  backoff_seconds: 1
+  page_size: 1500
+sources:
+  octopus: https://api.octopus.energy/v1
+  carbon: https://api.carbonintensity.org.uk
+  weather: https://single-runs-api.open-meteo.com/v1/forecast
+  weather_live: https://api.open-meteo.com/v1/forecast
+  weather_model: ecmwf_ifs
+  weather_variables: [temperature_2m, wind_speed_100m, shortwave_radiation]
